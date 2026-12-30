@@ -1,0 +1,60 @@
+<UserControl x:Class="NightWatch.Pages.DecryptPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:c="clr-namespace:NightWatch.Controls">
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="*"/>
+    </Grid.RowDefinitions>
+    <StackPanel Margin="0,0,0,14">
+      <TextBlock Text="DECRYPTOR" Style="{StaticResource H1}"/>
+      <TextBlock Text="CIPHER ENGINE  //  INTERCEPT QUEUE" Style="{StaticResource Cap}" Margin="0,2,0,0"/>
+    </StackPanel>
+    <Grid Grid.Row="1">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*"/>
+        <ColumnDefinition Width="330"/>
+      </Grid.ColumnDefinitions>
+      <HeaderedContentControl x:Name="Payload" Style="{StaticResource Hud}" Header="ENCRYPTED PAYLOAD"
+                              Tag="INTERCEPT #A-7731">
+        <Grid>
+          <Viewbox Margin="16,10,16,50" Stretch="Uniform">
+            <TextBlock x:Name="Cipher" FontFamily="{StaticResource Mono}" FontSize="30" LineHeight="50"
+                       LineStackingStrategy="BlockLineHeight"/>
+          </Viewbox>
+          <Border x:Name="Banner" Visibility="Collapsed" VerticalAlignment="Bottom" HorizontalAlignment="Center"
+                  Margin="0,0,0,8" BorderBrush="{DynamicResource Ok}" BorderThickness="1" Background="#142BFF88"
+                  Padding="18,8">
+            <TextBlock Text="■ DECRYPTION COMPLETE  //  PLAINTEXT RECOVERED" FontFamily="{StaticResource Mono}"
+                       FontSize="13" Foreground="{DynamicResource Ok}"/>
+          </Border>
+        </Grid>
+      </HeaderedContentControl>
+      <HeaderedContentControl Grid.Column="1" Margin="12,0,0,0" Style="{StaticResource Hud}" Header="CIPHER ENGINE"
+                              Tag="AES-4096">
+        <DockPanel>
+          <StackPanel DockPanel.Dock="Top">
+            <TextBlock Text="KEYS TESTED" Style="{StaticResource Cap}"/>
+            <TextBlock x:Name="KeysText" Text="0" FontFamily="{StaticResource Head}" FontWeight="SemiBold" FontSize="32"
+                       Foreground="{DynamicResource Accent}" Margin="0,0,0,10"/>
+            <DockPanel>
+              <TextBlock x:Name="EntropyText" DockPanel.Dock="Right" FontFamily="{StaticResource Mono}" FontSize="11"
+                         Foreground="{DynamicResource Accent}"/>
+              <TextBlock Text="ENTROPY" Style="{StaticResource Cap}"/>
+            </DockPanel>
+            <ProgressBar x:Name="Entropy" Style="{StaticResource HudProgress}" Margin="0,6,0,16"/>
+            <c:RingGauge x:Name="Ring" Height="170" Label="PROGRESS"/>
+            <TextBlock x:Name="StatusText" Text="AWAITING ORDERS" FontFamily="{StaticResource Mono}" FontSize="12"
+                       Foreground="{DynamicResource TextDim}" HorizontalAlignment="Center" Margin="0,2,0,14"/>
+            <Button x:Name="DecryptBtn" Style="{StaticResource HudButton}" Content="DECRYPT" Height="42"
+                    Click="Decrypt_Click"/>
+            <Button x:Name="NewBtn" Style="{StaticResource HudButton}" Content="NEW PAYLOAD" Margin="0,8,0,0"
+                    Height="36" Background="Transparent" BorderBrush="{DynamicResource Line}"
+                    Foreground="{DynamicResource TextDim}" Click="New_Click"/>
+          </StackPanel>
+          <TextBlock x:Name="HexText" Margin="0,16,0,0" FontFamily="{StaticResource Mono}" FontSize="11" LineHeight="15"
+                     Foreground="{DynamicResource TextDim}" ClipToBounds="True"/>
+        </DockPanel>
+      </HeaderedContentControl>
+    </Grid>
+  </Grid>
+</UserControl>

@@ -1,0 +1,44 @@
+<UserControl x:Class="NightWatch.Pages.SettingsPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+    <StackPanel>
+      <TextBlock Text="SETTINGS" Style="{StaticResource H1}"/>
+      <TextBlock Text="CONSOLE CONFIGURATION" Style="{StaticResource Cap}" Margin="0,2,0,14"/>
+      <HeaderedContentControl Style="{StaticResource Hud}" Header="ACCENT COLOR" Tag="APPLIES LIVE">
+        <UniformGrid x:Name="Swatches" Columns="4" Margin="-5,0"/>
+      </HeaderedContentControl>
+      <Grid Margin="0,12,0,0">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition/>
+          <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <HeaderedContentControl Style="{StaticResource Hud}" Header="DISPLAY">
+          <StackPanel>
+            <CheckBox x:Name="ScanToggle" Style="{StaticResource Switch}" Content="CRT scanlines" IsChecked="True"
+                      Margin="0,6,0,14" Click="Display_Click"/>
+            <CheckBox x:Name="BandToggle" Style="{StaticResource Switch}" Content="Moving scan band" IsChecked="True"
+                      Margin="0,0,0,14" Click="Display_Click"/>
+            <CheckBox x:Name="GridToggle" Style="{StaticResource Switch}" Content="Background grid" IsChecked="True"
+                      Margin="0,0,0,4" Click="Display_Click"/>
+          </StackPanel>
+        </HeaderedContentControl>
+        <HeaderedContentControl Grid.Column="1" Margin="12,0,0,0" Style="{StaticResource Hud}" Header="OPERATOR">
+          <StackPanel>
+            <TextBlock Text="AGENT CODENAME" Style="{StaticResource Cap}" Margin="0,4,0,6"/>
+            <DockPanel>
+              <Button DockPanel.Dock="Right" Style="{StaticResource HudButton}" Content="APPLY" Margin="8,0,0,0"
+                      Click="Apply_Click"/>
+              <TextBox x:Name="AgentBox" Style="{StaticResource HudInput}" MaxLength="16"/>
+            </DockPanel>
+            <TextBlock x:Name="Note" FontFamily="{StaticResource Mono}" FontSize="11" Foreground="{DynamicResource Ok}"
+                       Margin="0,8,0,0"/>
+          </StackPanel>
+        </HeaderedContentControl>
+      </Grid>
+      <HeaderedContentControl Style="{StaticResource Hud}" Header="ABOUT" Tag="BUILD 7.3.1" Margin="0,12,0,0">
+        <TextBlock TextWrapping="Wrap" FontSize="13" LineHeight="21" Foreground="{DynamicResource Text}"
+                   Text="NIGHTWATCH is a movie prop. The agency is invented, every number is random, every person is made up, and the app has no network code."/>
+      </HeaderedContentControl>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

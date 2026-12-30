@@ -1,0 +1,16 @@
+name: build and tests
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - run: dotnet build -c Release
+      - name: Sign in, open every page and run the toy commands off-screen
+        run: dotnet run -c Release --no-build -- --shot flow flow.png

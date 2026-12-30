@@ -1,0 +1,27 @@
+<UserControl x:Class="NightWatch.Pages.DossierPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="*"/>
+    </Grid.RowDefinitions>
+    <Grid Margin="0,0,0,10">
+      <StackPanel>
+        <TextBlock Text="PERSONNEL DOSSIERS" Style="{StaticResource H1}"/>
+        <TextBlock x:Name="CountText" Text="CLICK A FILE TO DECLASSIFY" Style="{StaticResource Cap}" Margin="0,2,0,0"/>
+      </StackPanel>
+      <Grid HorizontalAlignment="Right" Width="280" VerticalAlignment="Center">
+        <TextBox x:Name="Search" Style="{StaticResource HudInput}" TextChanged="Search_TextChanged"/>
+        <TextBlock x:Name="SearchHint" Text="codename, city, status" IsHitTestVisible="False" Margin="14,0,0,0"
+                   VerticalAlignment="Center" FontFamily="{StaticResource Mono}" FontSize="13"
+                   Foreground="{DynamicResource TextDim}"/>
+      </Grid>
+    </Grid>
+    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Margin="-6,0" Focusable="False">
+      <UniformGrid x:Name="Cards" Columns="3" VerticalAlignment="Top"/>
+    </ScrollViewer>
+    <TextBlock x:Name="Empty" Grid.Row="1" Visibility="Collapsed" Text="no files match. they were never here."
+               HorizontalAlignment="Center" VerticalAlignment="Center" FontFamily="{StaticResource Mono}" FontSize="14"
+               Foreground="{DynamicResource TextDim}"/>
+  </Grid>
+</UserControl>

@@ -1,0 +1,42 @@
+<UserControl x:Class="NightWatch.Pages.TerminalPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:c="clr-namespace:NightWatch.Controls">
+  <Grid x:Name="Stage">
+    <Grid.RenderTransform><TranslateTransform x:Name="Shake"/></Grid.RenderTransform>
+    <c:MatrixRain x:Name="Rain" Opacity="0.22"/>
+
+    <!-- oversized card suits, only shown in chaos mode -->
+    <Grid x:Name="Suits" Visibility="Collapsed" IsHitTestVisible="False">
+      <TextBlock Text="♠" FontSize="420" Foreground="{DynamicResource Violet}" Opacity="0.13" HorizontalAlignment="Left"
+                 VerticalAlignment="Bottom" Margin="-50,0,0,-110"/>
+      <TextBlock Text="♦" FontSize="420" Foreground="{DynamicResource Accent}" Opacity="0.08"
+                 HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-150,-40,0"/>
+    </Grid>
+
+    <HeaderedContentControl x:Name="Panel" Style="{StaticResource Hud}" Header="SECURE SHELL  //  NW-07"
+                            Tag="TYPE 'help'" Margin="46,24">
+      <DockPanel>
+        <StackPanel x:Name="ChaosHeader" DockPanel.Dock="Top" Visibility="Collapsed" Margin="0,6,0,12">
+          <TextBlock x:Name="BigBanner" FontFamily="{StaticResource Mono}" FontSize="17" HorizontalAlignment="Center"
+                     Foreground="{DynamicResource Violet}"/>
+          <TextBlock HorizontalAlignment="Center" Margin="0,8,0,0" FontFamily="{StaticResource Mono}" FontSize="13"
+                     Foreground="{DynamicResource Accent}" Text="♠   Wildcard  |  Chaos  |  Shell   ♥"/>
+          <Button Style="{StaticResource PlainButton}" HorizontalAlignment="Center" Margin="0,4,0,0" Click="Deal_Click">
+            <TextBlock Text="Deal me in" TextDecorations="Underline" Background="Transparent"
+                       FontFamily="{StaticResource Mono}" FontSize="13" Foreground="{DynamicResource Violet}"/>
+          </Button>
+          <Rectangle Height="1" Fill="{DynamicResource Line}" Margin="0,12,0,0"/>
+        </StackPanel>
+        <DockPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
+          <TextBlock x:Name="PromptText" FontFamily="{StaticResource Mono}" FontSize="15"
+                     Foreground="{DynamicResource Accent}" VerticalAlignment="Center"/>
+          <TextBox x:Name="Input" Background="Transparent" BorderThickness="0" Foreground="{DynamicResource Text}"
+                   CaretBrush="{DynamicResource Accent}" FontFamily="{StaticResource Mono}" FontSize="15"
+                   VerticalAlignment="Center" PreviewKeyDown="Input_PreviewKeyDown"/>
+        </DockPanel>
+        <ScrollViewer x:Name="Scroller" VerticalScrollBarVisibility="Auto" Focusable="False">
+          <StackPanel x:Name="Output"/>
+        </ScrollViewer>
+      </DockPanel>
+    </HeaderedContentControl>
+  </Grid>
+</UserControl>

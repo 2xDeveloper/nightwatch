@@ -1,0 +1,74 @@
+<UserControl x:Class="NightWatch.Pages.DashboardPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:c="clr-namespace:NightWatch.Controls">
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="*"/>
+      <RowDefinition Height="200"/>
+    </Grid.RowDefinitions>
+
+    <Grid Margin="0,0,0,10">
+      <StackPanel>
+        <TextBlock Text="COMMAND DASHBOARD" Style="{StaticResource H1}"/>
+        <TextBlock Text="OPERATION NIGHTFALL  //  GLOBAL OVERVIEW" Style="{StaticResource Cap}" Margin="0,2,0,0"/>
+      </StackPanel>
+      <Border HorizontalAlignment="Right" VerticalAlignment="Center" BorderBrush="{DynamicResource Warn}"
+              BorderThickness="1" Background="#14FFB020" Padding="12,6">
+        <StackPanel Orientation="Horizontal">
+          <Ellipse x:Name="AlertDot" Width="8" Height="8" Fill="{DynamicResource Warn}" VerticalAlignment="Center"/>
+          <TextBlock Text="THREATCON 3  //  ELEVATED" Margin="8,0,0,0" FontFamily="{StaticResource Mono}" FontSize="12"
+                     Foreground="{DynamicResource Warn}"/>
+        </StackPanel>
+      </Border>
+    </Grid>
+
+    <UniformGrid x:Name="Tiles" Grid.Row="1" Columns="4" Rows="1" Margin="-6,0,-6,6"/>
+
+    <Grid Grid.Row="2" Margin="0,0,0,12">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*"/>
+        <ColumnDefinition Width="370"/>
+      </Grid.ColumnDefinitions>
+      <HeaderedContentControl Style="{StaticResource Hud}" Header="GLOBAL SIGNAL MAP" Tag="● LIVE  //  2,481 NODES">
+        <c:WorldMap x:Name="Map" AutoTraffic="True"/>
+      </HeaderedContentControl>
+      <HeaderedContentControl Grid.Column="1" Margin="12,0,0,0" Style="{StaticResource Hud}" Header="LIVE INTEL FEED"
+                              Tag="AUTO-REFRESH">
+        <StackPanel x:Name="Feed" ClipToBounds="True"/>
+      </HeaderedContentControl>
+    </Grid>
+
+    <Grid Grid.Row="3">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="1.3*"/>
+        <ColumnDefinition Width="*"/>
+        <ColumnDefinition Width="*"/>
+      </Grid.ColumnDefinitions>
+      <HeaderedContentControl Style="{StaticResource Hud}" Header="CORE SYSTEMS" Tag="NW-07">
+        <UniformGrid Columns="3">
+          <c:RingGauge x:Name="GCore" Label="QUANTUM CORE" Value="62"/>
+          <c:RingGauge x:Name="GMem" Label="MEMORY" Value="48"/>
+          <c:RingGauge x:Name="GCrypto" Label="CRYPTO" Value="81"/>
+        </UniformGrid>
+      </HeaderedContentControl>
+      <HeaderedContentControl Grid.Column="1" Margin="12,0,0,0" Style="{StaticResource Hud}" Header="UPLINK THROUGHPUT"
+                              Tag="KH-ECHO">
+        <DockPanel>
+          <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+            <TextBlock x:Name="ThruText" Text="842.6" FontFamily="{StaticResource Head}" FontWeight="SemiBold"
+                       FontSize="28" Foreground="{DynamicResource Text}"/>
+            <TextBlock Text="Mb/s" FontFamily="{StaticResource Mono}" FontSize="12"
+                       Foreground="{DynamicResource TextDim}" VerticalAlignment="Bottom" Margin="6,0,0,6"/>
+          </StackPanel>
+          <c:BarStream x:Name="Bars" Margin="0,8,0,0"/>
+        </DockPanel>
+      </HeaderedContentControl>
+      <HeaderedContentControl Grid.Column="2" Margin="12,0,0,0" Style="{StaticResource Hud}" Header="PACKET STREAM"
+                              Tag="HEX">
+        <TextBlock x:Name="HexText" FontFamily="{StaticResource Mono}" FontSize="11"
+                   Foreground="{DynamicResource TextDim}" ClipToBounds="True" LineHeight="15"/>
+      </HeaderedContentControl>
+    </Grid>
+  </Grid>
+</UserControl>
